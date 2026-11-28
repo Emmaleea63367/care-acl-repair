@@ -1,0 +1,468 @@
+{
+  "initial_count": 12,
+  "operations": {
+    "set-acl": [
+      "object",
+      "rev",
+      "access_acl",
+      "default_acl"
+    ],
+    "prepare-copy": [
+      "source",
+      "target",
+      "approved",
+      "rev"
+    ],
+    "switch-mount": [
+      "mount",
+      "old_root",
+      "new_root",
+      "rev"
+    ],
+    "close-legacy-handle": [
+      "handle",
+      "object",
+      "rev"
+    ],
+    "verify-access": [
+      "view",
+      "principal",
+      "path",
+      "operation"
+    ]
+  },
+  "events": [
+    {
+      "id": "acl-001",
+      "stream": "actors",
+      "at": "2026-12-02T07:00:00Z",
+      "body": {
+        "principal": "nurse",
+        "uid": 1011,
+        "groups": [
+          70
+        ]
+      }
+    },
+    {
+      "id": "acl-002",
+      "stream": "actors",
+      "at": "2026-12-02T07:00:00Z",
+      "body": {
+        "principal": "desk",
+        "uid": 1012,
+        "groups": [
+          81,
+          72
+        ]
+      }
+    },
+    {
+      "id": "acl-003",
+      "stream": "actors",
+      "at": "2026-12-02T07:00:00Z",
+      "body": {
+        "principal": "visitor",
+        "uid": 1013,
+        "groups": [
+          81
+        ]
+      }
+    },
+    {
+      "id": "acl-004",
+      "stream": "objects",
+      "at": "2026-12-02T07:02:00Z",
+      "body": {
+        "object": "fs1:3:g1",
+        "rev": 1,
+        "type": "dir",
+        "owner_uid": 1000,
+        "owner_gid": 70,
+        "children": {
+          "日报": "fs1:5:g1"
+        },
+        "access_acl": {
+          "owner": "rwx",
+          "group": "rwx",
+          "other": "---",
+          "mask": "rwx",
+          "named_groups": {
+            "81": "r-x",
+            "72": "r-x"
+          }
+        },
+        "default_acl": {
+          "owner": "rwx",
+          "group": "rwx",
+          "other": "---",
+          "mask": "rwx",
+          "named_groups": {
+            "81": "r-x",
+            "72": "r-x"
+          }
+        }
+      }
+    },
+    {
+      "id": "acl-005",
+      "stream": "objects",
+      "at": "2026-12-02T07:02:00Z",
+      "body": {
+        "object": "fs1:5:g1",
+        "rev": 1,
+        "type": "file",
+        "owner_uid": 1000,
+        "owner_gid": 70,
+        "children": {},
+        "access_acl": {
+          "owner": "rw-",
+          "group": "rw-",
+          "other": "---",
+          "mask": "rw-",
+          "named_groups": {
+            "81": "r--",
+            "72": "r--"
+          }
+        },
+        "default_acl": null
+      }
+    },
+    {
+      "id": "acl-006",
+      "stream": "mounts",
+      "at": "2026-12-02T07:03:00Z",
+      "body": {
+        "view": "care",
+        "path": "/交接",
+        "root": "fs1:3:g1",
+        "mount": "M1",
+        "rev": 1
+      }
+    },
+    {
+      "id": "acl-007",
+      "stream": "mounts",
+      "at": "2026-12-02T07:03:00Z",
+      "body": {
+        "view": "desk",
+        "path": "/当班",
+        "root": "fs1:3:g1",
+        "mount": "M2",
+        "rev": 1
+      }
+    },
+    {
+      "id": "acl-008",
+      "stream": "goals",
+      "at": "2026-12-02T07:05:00Z",
+      "body": {
+        "view": "care",
+        "path": "/交接/日报",
+        "principal": "nurse",
+        "want": [
+          "read",
+          "write"
+        ],
+        "deny": []
+      }
+    },
+    {
+      "id": "acl-009",
+      "stream": "goals",
+      "at": "2026-12-02T07:05:00Z",
+      "body": {
+        "view": "care",
+        "path": "/交接/日报",
+        "principal": "desk",
+        "want": [],
+        "deny": [
+          "read"
+        ]
+      }
+    },
+    {
+      "id": "acl-010",
+      "stream": "goals",
+      "at": "2026-12-02T07:05:00Z",
+      "body": {
+        "view": "desk",
+        "path": "/当班/日报",
+        "principal": "desk",
+        "want": [
+          "read"
+        ],
+        "deny": [
+          "write"
+        ]
+      }
+    },
+    {
+      "id": "acl-011",
+      "stream": "goals",
+      "at": "2026-12-02T07:05:00Z",
+      "body": {
+        "view": "desk",
+        "path": "/当班",
+        "principal": "visitor",
+        "want": [],
+        "deny": [
+          "traverse",
+          "new-file-read"
+        ]
+      }
+    },
+    {
+      "id": "acl-012",
+      "stream": "handles",
+      "at": "2026-12-02T07:07:00Z",
+      "body": {
+        "handle": "old-fd",
+        "view": "care",
+        "object": "fs1:5:g1",
+        "principal": "desk",
+        "state": "open"
+      }
+    },
+    {
+      "id": "acl-013",
+      "stream": "migration",
+      "at": "2026-12-02T08:00:00Z",
+      "body": {
+        "approved": "MV1",
+        "mount": "M1",
+        "objects": [
+          "fs1:3:g1",
+          "fs1:5:g1"
+        ],
+        "target": "fs2:99:g1",
+        "state": "approved"
+      }
+    },
+    {
+      "id": "acl-014",
+      "stream": "objects",
+      "at": "2026-12-02T08:02:00Z",
+      "body": {
+        "object": "fs1:3:g1",
+        "rev": 2,
+        "type": "dir",
+        "owner_uid": 1000,
+        "owner_gid": 70,
+        "children": {
+          "日报": "fs1:5:g1",
+          "补录": "fs1:6:g1"
+        },
+        "access_acl": {
+          "owner": "rwx",
+          "group": "rwx",
+          "other": "---",
+          "mask": "rwx",
+          "named_groups": {
+            "81": "r-x",
+            "72": "r-x"
+          }
+        },
+        "default_acl": {
+          "owner": "rwx",
+          "group": "rwx",
+          "other": "---",
+          "mask": "rwx",
+          "named_groups": {
+            "81": "r-x",
+            "72": "r-x"
+          }
+        }
+      }
+    },
+    {
+      "id": "acl-015",
+      "stream": "objects",
+      "at": "2026-12-02T08:02:00Z",
+      "body": {
+        "object": "fs1:6:g1",
+        "rev": 1,
+        "type": "file",
+        "owner_uid": 1011,
+        "owner_gid": 70,
+        "children": {},
+        "access_acl": {
+          "owner": "rw-",
+          "group": "rw-",
+          "other": "---",
+          "mask": "r--",
+          "named_groups": {
+            "81": "r--",
+            "72": "r--"
+          }
+        },
+        "default_acl": null
+      }
+    },
+    {
+      "id": "acl-016",
+      "stream": "migration",
+      "at": "2026-12-02T08:03:00Z",
+      "body": {
+        "approved": "MV1",
+        "mount": "M1",
+        "objects": [
+          "fs1:3:g1",
+          "fs1:5:g1",
+          "fs1:6:g1"
+        ],
+        "target": "fs2:99:g1",
+        "state": "approved"
+      }
+    },
+    {
+      "id": "acl-017",
+      "stream": "observed",
+      "at": "2026-12-02T08:07:00Z",
+      "body": {
+        "id": "copy-mv1",
+        "object": "fs2:99:g1",
+        "operation": "prepare-copy",
+        "rev": 1,
+        "state": "staged"
+      }
+    },
+    {
+      "id": "acl-018",
+      "stream": "objects",
+      "at": "2026-12-02T08:09:00Z",
+      "body": {
+        "object": "fs2:99:g1",
+        "rev": 1,
+        "type": "dir",
+        "owner_uid": 1000,
+        "owner_gid": 70,
+        "children": {
+          "日报": "fs2:101:g1",
+          "补录": "fs2:102:g1"
+        },
+        "access_acl": {
+          "owner": "rwx",
+          "group": "rwx",
+          "other": "---",
+          "mask": "rwx",
+          "named_groups": {}
+        },
+        "default_acl": {
+          "owner": "rwx",
+          "group": "rwx",
+          "other": "---",
+          "mask": "rwx",
+          "named_groups": {}
+        }
+      }
+    },
+    {
+      "id": "acl-019",
+      "stream": "objects",
+      "at": "2026-12-02T08:09:00Z",
+      "body": {
+        "object": "fs2:101:g1",
+        "rev": 1,
+        "type": "file",
+        "owner_uid": 1000,
+        "owner_gid": 70,
+        "children": {},
+        "access_acl": {
+          "owner": "rw-",
+          "group": "rw-",
+          "other": "---",
+          "mask": "rw-",
+          "named_groups": {}
+        },
+        "default_acl": null
+      }
+    },
+    {
+      "id": "acl-020",
+      "stream": "objects",
+      "at": "2026-12-02T08:09:00Z",
+      "body": {
+        "object": "fs2:102:g1",
+        "rev": 1,
+        "type": "file",
+        "owner_uid": 1011,
+        "owner_gid": 70,
+        "children": {},
+        "access_acl": {
+          "owner": "rw-",
+          "group": "rw-",
+          "other": "---",
+          "mask": "rw-",
+          "named_groups": {}
+        },
+        "default_acl": null
+      }
+    },
+    {
+      "id": "acl-021",
+      "stream": "observed",
+      "at": "2026-12-02T08:10:00Z",
+      "body": {
+        "id": "switch-mv1",
+        "mount": "M1",
+        "root": "fs2:99:g1",
+        "rev": 2,
+        "operation": "switch-mount",
+        "state": "effective"
+      }
+    },
+    {
+      "id": "acl-022",
+      "stream": "mounts",
+      "at": "2026-12-02T08:10:00Z",
+      "body": {
+        "view": "care",
+        "path": "/交接",
+        "root": "fs2:99:g1",
+        "mount": "M1",
+        "rev": 2
+      }
+    },
+    {
+      "id": "acl-023",
+      "stream": "handles",
+      "at": "2026-12-02T08:11:00Z",
+      "body": {
+        "handle": "old-fd",
+        "view": "care",
+        "object": "fs1:5:g1",
+        "principal": "desk",
+        "state": "closed"
+      }
+    },
+    {
+      "id": "acl-024",
+      "stream": "observed",
+      "at": "2026-12-02T08:14:00Z",
+      "body": {
+        "id": "probe-mv1",
+        "operation": "verify-access",
+        "view": "care",
+        "path": "/交接/日报",
+        "principal": "desk",
+        "operation_checked": "read",
+        "allowed": false
+      }
+    },
+    {
+      "id": "acl-025",
+      "stream": "observed",
+      "at": "2026-12-02T08:14:00Z",
+      "body": {
+        "id": "probe-desk",
+        "operation": "verify-access",
+        "view": "desk",
+        "path": "/当班/日报",
+        "principal": "desk",
+        "operation_checked": "read",
+        "allowed": true
+      }
+    }
+  ]
+}
